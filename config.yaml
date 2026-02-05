@@ -1,0 +1,38 @@
+# MGX平台认证配置
+auth: "your_auth_token_here"
+
+# 路径配置
+paths:
+  grade_file: "grade/grade_sample.xlsx"
+  raw_data_dir: "raw_data"
+  env_data_dir: "env_data"
+  analysis_output_dir: "analysis_output"
+  figures_dir: "analysis_output/figures"
+
+# 数据筛选条件
+filter:
+  version_id: "v1"
+  target_grades: [4.0, 5.0]
+  target_role: "Alex"
+
+# 下载配置
+download:
+  max_workers: 20
+  max_files: 2000000
+  timeout: 30
+  retry_times: 3
+
+# Token统计配置
+token:
+  max_seq_lengths: [4096, 8192, 16384, 32768]
+  
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+# EDA配置
+eda:
+  figure_dpi: 300
+  figure_format: "png"
+  percentiles: [0.25, 0.5, 0.75, 0.95, 0.99]
